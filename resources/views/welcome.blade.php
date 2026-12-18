@@ -15,7 +15,7 @@
             <section class="event-panel" aria-labelledby="event-title">
                 <nav class="site-nav" aria-label="Main navigation">
                     <a class="wordmark" href="/" aria-label="LANY home">LANY<span>.</span></a>
-                    <span class="nav-note">live / 2025</span>
+                    <x-account-nav />
                 </nav>
 
                 <div class="event-content">
@@ -46,7 +46,8 @@
                 <div class="form-heading">
                     <p class="eyebrow">Your night starts here</p>
                     <h2 id="form-title">Reserve tickets</h2>
-                    <p>Choose your seats and leave your details below. This is a frontend demo, so no payment will be processed.</p>
+                    <p>Choose your seats and leave your details below. You need to log in to book. This is a demo, so no payment will be processed.</p>
+                    <x-messages />
                 </div>
 
                 <form action="{{ route('registrations.store') }}" method="post">
@@ -88,13 +89,13 @@
                         </div>
                         <div class="field-group">
                             <label for="email">Email address</label>
-                            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                            <input id="email" type="email" value="{{ session('supabase.email') }}" placeholder="Log in to book" disabled>
                         </div>
                     </div>
 
                     <div class="field-group">
                         <label for="full-name">Full name</label>
-                        <input id="full-name" name="full_name" type="text" placeholder="Your name" autocomplete="name" required>
+                        <input id="full-name" name="full_name" type="text" value="{{ old('full_name', session('supabase.name')) }}" placeholder="Your name" autocomplete="name" required>
                     </div>
 
                     <label class="check-row">
@@ -104,7 +105,7 @@
                     </label>
 
                     <button type="submit">
-                        <span>Continue to review</span>
+                        <span>Book tickets</span>
                         <span class="button-arrow" aria-hidden="true">↗</span>
                     </button>
                     <p class="form-footnote">By continuing, you agree to the event terms and privacy policy.</p>

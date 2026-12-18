@@ -349,6 +349,7 @@ legend,
 }
 
 input[type="email"],
+input[type="password"],
 input[type="text"],
 select {
     width: 100%;
@@ -367,6 +368,7 @@ select {
 }
 
 input[type="email"]:focus,
+input[type="password"]:focus,
 input[type="text"]:focus,
 select:focus {
     border-color: #7561ba;
@@ -502,4 +504,75 @@ button:focus-visible {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+.account-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 0.75rem;
+}
+
+.account-nav a,
+.account-nav .link-button {
+    color: inherit;
+}
+
+.account-nav form {
+    margin: 0;
+}
+
+button.link-button {
+    display: inline;
+    width: auto;
+    padding: 0;
+    color: var(--ink);
+    background: none;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+button.link-button:hover {
+    background: none;
+    transform: none;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    color: var(--white);
+    background: var(--night);
+}
+
+.page-main {
+    width: min(100% - 48px, 560px);
+    margin: 56px auto;
+}
+
+.page-main form {
+    margin-bottom: 20px;
+}
+
+.notice {
+    margin: 0 0 20px;
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    list-style: none;
+    font-size: 0.8rem;
+}
+
+.notice-error {
+    border-color: var(--coral);
+}
+
+.booking {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    padding: 16px;
+    background: var(--white);
+    font-size: 0.85rem;
 }
